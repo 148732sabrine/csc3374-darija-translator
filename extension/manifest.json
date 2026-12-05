@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3, "minimum_chrome_version": "116",
+  "name": "Translate to Darija", "version": "1.0",
+  "description": "Translate selected text in the side panel using a local Java service.",
+  "permissions": ["contextMenus", "sidePanel", "storage"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {"service_worker": "background.js"},
+  "side_panel": {"default_path": "panel.html"},
+  "action": {"default_title": "Open Darija translator"}
+}
