@@ -1,0 +1,6 @@
+target/
+node_modules/
+.expo/
+.env
+*.gguf
+__pycache__/
