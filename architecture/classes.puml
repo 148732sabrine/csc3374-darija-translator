@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+title Darija translator - class diagram
+hide empty members
+class Main {
+  +main(args)
+}
+class BasicModule {
+  +initialize(policy, policy, handler, options)
+  +validateRequest(info, client, service)
+  +secureResponse(info, service)
+}
+interface ServerAuthModule
+interface CallbackHandler
+class TranslatorResource {
+  -model : LlmTranslator
+  +translate(input) : Response
+}
+class "TranslatorResource.Input" as Input <<record>> {
+  text : String
+}
+class LlmTranslator {
+  +translate(text) : String
+}
+class HttpClient
+Main ..> TranslatorResource : registers with Jersey
+Main ..> BasicModule : configures provider
+BasicModule ..|> ServerAuthModule
+BasicModule --> CallbackHandler : validates password
+TranslatorResource ..> Input : receives JSON
+TranslatorResource *-- LlmTranslator : delegates translation
+LlmTranslator --> HttpClient : calls model server
+@enduml

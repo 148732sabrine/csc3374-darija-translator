@@ -1,0 +1,34 @@
+@startuml
+!pragma layout smetana
+left to right direction
+title Darija translator - deployment
+node "Browser workstation" {
+  artifact "Chrome MV3 side panel" as panel
+}
+node "PHP host" {
+  artifact "PHP web client" as php
+}
+node "CLI workstation" {
+  artifact "Python client" as cli
+}
+node "Phone / emulator" {
+  artifact "React Native app" as phone
+}
+node "Service host" {
+  node "JVM / embedded Tomcat" as app {
+    artifact "Jakarta REST endpoint and authentication" as api
+  }
+  node "llama.cpp server" {
+    artifact "Qwen3 GGUF model" as model
+  }
+}
+panel --> api : POST JSON + Basic
+php --> api : POST JSON + Basic
+cli --> api : POST JSON + Basic
+phone --> api : POST JSON + Basic
+api --> model : HTTP chat completions
+note bottom of app
+Loopback endpoints for a local demo.
+Use HTTPS for clients on a network.
+end note
+@enduml
