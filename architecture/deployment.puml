@@ -19,7 +19,7 @@ node "Service host" {
     artifact "Jakarta REST endpoint and authentication" as api
   }
   node "llama.cpp server" {
-    artifact "Qwen3 GGUF model" as model
+    artifact "Atlas-Chat GGUF model" as model
   }
 }
 panel --> api : POST JSON + Basic
