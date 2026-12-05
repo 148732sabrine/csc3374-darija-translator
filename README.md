@@ -4,10 +4,10 @@ A Java REST service translates source text into Moroccan Darija. The Chrome side
 
 ## Start the model
 
-Install [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and download [Qwen3-4B-Instruct-2507-Q4_K_M.gguf](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF). From the folder containing the model, run:
+Install [llama.cpp](https://github.com/ggml-org/llama.cpp/releases) and download [Atlas-Chat-2B.Q5_K_M.gguf](https://huggingface.co/QuantFactory/Atlas-Chat-2B-GGUF). From the folder containing the model, run:
 
 ```text
-llama-server -m Qwen3-4B-Instruct-2507-Q4_K_M.gguf --alias local --host 127.0.0.1 --port 8081 -c 4096
+llama-server -m Atlas-Chat-2B.Q5_K_M.gguf --alias local --host 127.0.0.1 --port 8081 -c 4096
 ```
 
 The model is a separate download. Wait for the model server to report that it is listening. The Java service uses its local chat-completions endpoint. Set `LLM_URL` or `LLM_MODEL` to select another endpoint or model alias.
